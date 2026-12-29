@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ParcelBrief · 物流日报</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="34" height="36" viewBox="0 0 34 36" fill="none" stroke="#b5f4c9" stroke-width="2.3" stroke-linejoin="round"><path d="M17 2 32 10.5V26L17 34 2 26V10.5Z M2 10.5 17 19 32 10.5 M17 19V34 M9.5 6.25 24.5 14.75V22"/></svg>ParcelBrief</div>
+<div class="tools"><span class="privacy">●　仅在本机处理</span><button id="help">使用说明</button><button id="reset">载入示例</button></div>
+</div></header>
+<main class="wrap">
+<section class="top">
+<div><div class="kicker">OPERATIONS　/　DAILY REPORT</div><h1>物流日报</h1></div>
+<div class="tools"><button id="template">下载模板</button><button id="import" class="primary"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>导入 CSV</button><input id="file" type="file" accept=".csv,.tsv,.txt" hidden></div>
+</section>
+<section class="controls">
+<div class="source"><span id="source"></span><span id="origin"></span></div>
+<label>报表日期 <input type="date" id="date" min="1900-01-01" max="9999-12-31"></label>
+<label>停滞阈值 <select id="threshold"><option value="1">1 天</option><option value="2" selected>2 天</option><option value="3">3 天</option><option value="5">5 天</option><option value="7">7 天</option></select></label>
+</section>
+<div id="alert" role="alert" hidden></div>
+<div id="errors" hidden><span id="errorText"></span><button id="rejects">下载问题清单</button></div>
+<section id="kpis" class="kpis" aria-label="汇总指标"></section>
+<section class="panels">
+<article class="brief"><div class="bar"><h2>今日简报</h2><button id="copy">复制简报</button></div><div id="summary"></div><button id="save">下载 TXT ↓</button></article>
+<article class="panel"><div class="bar"><h2>承运商表现</h2><span class="minor">按待跟进票数排序</span></div>
+<div id="performance"></div></article>
+</section>
+<section class="panel shipments">
+<div class="bar"><h2>运单明细</h2><button id="export">导出筛选结果 ↓</button></div>
+<div class="bar filters"><div id="tabs" role="group" aria-label="状态筛选"></div>
+<div class="tools"><select aria-label="承运商" id="carrier"></select>
+<input type="search" id="search" aria-label="搜索运单号或目的地" placeholder="搜索运单号或目的地"></div></div>
+<div class="scroll"><table><thead><tr><th>运单号</th><th>承运商</th><th>目的地</th><th>承诺送达</th><th>最近更新</th><th>状态</th><th>建议操作</th></tr></thead><tbody id="records"></tbody></table></div>
+<div class="bar pages"><span id="range"></span><div class="tools"><button id="prev">上一页</button><button id="next">下一页</button></div></div>
+</section>
+<footer>ParcelBrief　·　v1.0.0　 /　所有统计均基于当前导入的运单快照</footer>
+</main>
+<dialog id="guide"><h2>如何生成日报</h2>
+<p>① 下载模板，在表头下每票填写一行。必需列为运单号、承运商、发货日期、承诺送达日期、签收日期，未签收时签收日期留空。运单号请设为文本。文件另存为 CSV UTF-8，最大 10 MB。</p>
+<p>② 导入后，报表日期默认为本机今天。历史快照请选择对应日期。日期格式为 YYYY-MM-DD，按自然日统计。最后更新日期用于判断停滞，空白时不判定停滞。</p>
+<p>③ 状态可留空，或填在途、运输中、派送中、已签收、异常、拒收、派送失败等。已签收必须有签收日期。重复单号保留首条有效记录。</p>
+<p>④ 未签收的运单依次判定运输异常、在途逾期、轨迹停滞、今日到期、正常在途。前三类计入待跟进。准时率分母仅为已签收运单。日报涵盖全部有效记录，筛选只影响明细和明细导出。</p>
+<p>⑤ 页面不会上传或保留数据。刷新后恢复示例，请及时保存报告。导出的文件和复制的内容可能包含业务信息，请妥善保管。</p>
+<button id="close" class="primary">知道了</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body></html>
