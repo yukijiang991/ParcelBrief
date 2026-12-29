@@ -1,0 +1,12 @@
+*.csv
+!examples/shipments.csv
+*.tsv
+*.xlsx
+*.xls
+*.txt
+report-*/
+ParcelBrief.html
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
